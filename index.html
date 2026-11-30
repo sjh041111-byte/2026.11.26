@@ -5,156 +5,232 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>13주차 실습 — 이벤트 처리 기초와 응용</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      max-width: 640px;
+      font-family: "Pretendard", "Malgun Gothic", sans-serif;
+      max-width: 680px;
       margin: 40px auto;
       padding: 0 16px;
-      line-height: 1.5;
+      background-color: #f4f6f9;
+      color: #1e293b;
     }
-    section {
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      padding: 16px;
+
+    h1 {
+      font-size: 1.4rem;
       margin-bottom: 20px;
     }
-    h2 {
-      margin-top: 0;
-      font-size: 1.1rem;
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 18px;
     }
-    .count-value {
-      font-size: 2rem;
-      font-weight: bold;
-      margin: 8px 0 12px;
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      color: #0f172a;
     }
+
+    /* ① 카운터 */
+    .counter-number {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: #1d4ed8;
+    }
+
     button {
-      padding: 6px 12px;
-      margin-right: 6px;
+      padding: 8px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      background-color: #ffffff;
+      font-size: 0.95rem;
       cursor: pointer;
     }
-    .tab-btn.active {
-      background-color: #2563eb;
-      color: #fff;
-      border: 1px solid #2563eb;
-      border-radius: 4px;
+
+    button:hover {
+      background-color: #f1f5f9;
     }
-    .tab-panel {
-      margin-top: 12px;
-      padding: 12px;
-      background: #f8fafc;
+
+    .btn-group button {
+      margin-right: 6px;
+    }
+
+    /* ② 목록 추가 */
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .input-row input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    #itemList {
+      margin: 14px 0 0;
+      padding-left: 20px;
+    }
+
+    #itemList li {
+      margin-bottom: 6px;
+    }
+
+    /* ③ 탭 전환 */
+    .tab-buttons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn.selected {
+      background-color: #1d4ed8;
+      color: #ffffff;
+      border-color: #1d4ed8;
+      font-weight: 600;
+    }
+
+    .tab-content {
+      padding: 14px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-radius: 6px;
     }
   </style>
 </head>
 <body>
+  <h1>13주차 실습 — 이벤트 처리 기초와 응용</h1>
+
   <!-- ① 기본: 카운터 -->
-  <section>
-    <h2>① 카운터</h2>
-    <div id="countDisplay" class="count-value">0</div>
-    <button id="incBtn" type="button">+1</button>
-    <button id="decBtn" type="button">-1</button>
-    <button id="resetBtn" type="button">초기화</button>
+  <section class="card">
+    <h2>① 기본 — 카운터</h2>
+    <div id="countText" class="counter-number">0</div>
+    <div class="btn-group">
+      <button type="button" id="plusBtn">+1</button>
+      <button type="button" id="minusBtn">-1</button>
+      <button type="button" id="resetBtn">초기화</button>
+    </div>
   </section>
 
   <!-- ② 응용: 목록 추가 -->
-  <section>
-    <h2>② 목록 추가</h2>
-    <form id="todoForm">
-      <input id="todoInput" type="text" placeholder="할 일이나 메모를 입력하세요" />
-      <button id="addBtn" type="submit">추가</button>
-    </form>
-    <ul id="todoList"></ul>
+  <section class="card">
+    <h2>② 응용 — 목록 추가</h2>
+    <div class="input-row">
+      <input type="text" id="textInput" placeholder="추가할 내용을 입력하세요" />
+      <button type="button" id="addBtn">추가</button>
+    </div>
+    <ul id="itemList"></ul>
   </section>
 
   <!-- ③ 심화: 탭 전환 -->
-  <section>
-    <h2>③ 탭 전환</h2>
-    <div id="tabButtons">
-      <button type="button" class="tab-btn" data-tab="tab1">탭 1</button>
-      <button type="button" class="tab-btn" data-tab="tab2">탭 2</button>
-      <button type="button" class="tab-btn" data-tab="tab3">탭 3</button>
+  <section class="card">
+    <h2>③ 심화 — 탭 전환</h2>
+    <div class="tab-buttons">
+      <button type="button" class="tab-btn" data-index="0">공지사항</button>
+      <button type="button" class="tab-btn" data-index="1">강의안내</button>
+      <button type="button" class="tab-btn" data-index="2">제출방법</button>
     </div>
-    <div id="tab1" class="tab-panel">첫 번째 탭 내용입니다.</div>
-    <div id="tab2" class="tab-panel" hidden>두 번째 탭 내용입니다.</div>
-    <div id="tab3" class="tab-panel" hidden>세 번째 탭 내용입니다.</div>
+    <div class="tab-content">첫 번째 탭(공지사항)의 내용입니다.</div>
+    <div class="tab-content" hidden>두 번째 탭(강의안내)의 내용입니다.</div>
+    <div class="tab-content" hidden>세 번째 탭(제출방법)의 내용입니다.</div>
   </section>
 
   <script>
-    // 상태(State)
-    let count = 0;
-    const items = [];
-    let activeTab = "tab1";
+    // 1. 상태 데이터
+    const state = {
+      count: 0,
+      list: [],
+      currentTab: 0
+    };
 
-    // DOM 요소
-    const countDisplay = document.getElementById("countDisplay");
-    const incBtn = document.getElementById("incBtn");
-    const decBtn = document.getElementById("decBtn");
+    // 2. DOM 요소 참조
+    const countText = document.getElementById("countText");
+    const plusBtn = document.getElementById("plusBtn");
+    const minusBtn = document.getElementById("minusBtn");
     const resetBtn = document.getElementById("resetBtn");
 
-    const todoForm = document.getElementById("todoForm");
-    const todoInput = document.getElementById("todoInput");
-    const todoList = document.getElementById("todoList");
+    const textInput = document.getElementById("textInput");
+    const addBtn = document.getElementById("addBtn");
+    const itemList = document.getElementById("itemList");
 
     const tabButtons = document.querySelectorAll(".tab-btn");
-    const tabPanels = document.querySelectorAll(".tab-panel");
+    const tabContents = document.querySelectorAll(".tab-content");
 
-    // ① 화면 렌더링은 render() 한 곳에서 처리
+    // 3. 화면 그리기 함수 (모든 DOM 업데이트를 하나로 모음)
     function render() {
-      countDisplay.textContent = count;
+      // ① 카운터 숫자 반영
+      countText.textContent = state.count;
 
-      todoList.innerHTML = "";
-      for (const text of items) {
+      // ② 목록 렌더링
+      itemList.innerHTML = "";
+      state.list.forEach((item) => {
         const li = document.createElement("li");
-        li.textContent = text;
-        todoList.appendChild(li);
-      }
-
-      tabButtons.forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === activeTab);
+        li.textContent = item;
+        itemList.appendChild(li);
       });
 
-      tabPanels.forEach((panel) => {
-        panel.hidden = panel.id !== activeTab;
+      // ③ 탭 버튼 클래스 및 내용 hidden 속성 제어
+      tabButtons.forEach((btn, idx) => {
+        btn.classList.toggle("selected", idx === state.currentTab);
+      });
+
+      tabContents.forEach((content, idx) => {
+        content.hidden = idx !== state.currentTab;
       });
     }
 
     // ① 카운터 이벤트
-    incBtn.addEventListener("click", () => {
-      count += 1;
+    plusBtn.addEventListener("click", () => {
+      state.count += 1;
       render();
     });
 
-    decBtn.addEventListener("click", () => {
-      count -= 1;
+    minusBtn.addEventListener("click", () => {
+      state.count -= 1;
       render();
     });
 
     resetBtn.addEventListener("click", () => {
-      count = 0;
+      state.count = 0;
       render();
     });
 
-    // ② 목록 추가 이벤트 (Enter 키 제출도 함께 지원)
-    todoForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const trimmed = todoInput.value.trim();
-      if (!trimmed) return;
+    // ② 목록 추가 이벤트
+    function addItem() {
+      const value = textInput.value.trim();
+      if (value === "") return; // 빈 값 추가 방지
 
-      items.push(trimmed);
-      todoInput.value = "";
-      todoInput.focus();
+      state.list.push(value);
+      textInput.value = ""; // 입력칸 비우기
+      textInput.focus();
       render();
+    }
+
+    addBtn.addEventListener("click", addItem);
+    textInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") {
+        addItem();
+      }
     });
 
     // ③ 탭 전환 이벤트
     tabButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        activeTab = btn.dataset.tab;
+        state.currentTab = Number(btn.dataset.index);
         render();
       });
     });
 
-    // 초기 렌더링
+    // 최초 화면 렌더링
     render();
   </script>
 </body>
