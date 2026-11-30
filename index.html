@@ -7,231 +7,252 @@
   <style>
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      font-family: "Pretendard", "Malgun Gothic", sans-serif;
-      max-width: 680px;
-      margin: 40px auto;
-      padding: 0 16px;
-      background-color: #f4f6f9;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      background-color: #f8f9fa;
       color: #1e293b;
+      padding: 40px 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
     }
 
     h1 {
-      font-size: 1.4rem;
-      margin-bottom: 20px;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #111827;
     }
 
     .card {
-      background: #ffffff;
+      background-color: #ffffff;
       border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 18px;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     }
 
     .card h2 {
-      margin: 0 0 14px;
-      font-size: 1.05rem;
-      color: #0f172a;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: #1e293b;
     }
 
-    /* ① 카운터 */
-    .counter-number {
-      font-size: 2.2rem;
+    /* ① 카운터 스타일 */
+    .counter-value {
+      font-size: 36px;
       font-weight: 700;
-      margin-bottom: 12px;
-      color: #1d4ed8;
+      color: #3b49df;
+      margin-bottom: 16px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
     }
 
     button {
-      padding: 8px 14px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      background-color: #ffffff;
+      color: #1e293b;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
-      background-color: #ffffff;
-      font-size: 0.95rem;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     button:hover {
       background-color: #f1f5f9;
     }
 
-    .btn-group button {
-      margin-right: 6px;
-    }
-
-    /* ② 목록 추가 */
-    .input-row {
+    /* ② 목록 추가 스타일 */
+    .input-group {
       display: flex;
       gap: 8px;
     }
 
-    .input-row input {
+    .input-group input {
       flex: 1;
-      padding: 8px 12px;
+      padding: 10px 14px;
+      font-size: 14px;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
-      font-size: 0.95rem;
+      outline: none;
     }
 
-    #itemList {
-      margin: 14px 0 0;
-      padding-left: 20px;
+    .input-group input:focus {
+      border-color: #3b49df;
     }
 
-    #itemList li {
-      margin-bottom: 6px;
+    .item-list {
+      list-style: none;
+      margin-top: 12px;
     }
 
-    /* ③ 탭 전환 */
-    .tab-buttons {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .tab-btn.selected {
-      background-color: #1d4ed8;
-      color: #ffffff;
-      border-color: #1d4ed8;
-      font-weight: 600;
-    }
-
-    .tab-content {
-      padding: 14px;
+    .item-list li {
+      padding: 10px 14px;
       background-color: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 6px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    /* ③ 탭 전환 스타일 */
+    .tab-buttons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    /* 선택된 버튼 표시용 클래스 */
+    .tab-btn.active {
+      background-color: #3b49df;
+      color: #ffffff;
+      border-color: #3b49df;
+    }
+
+    .tab-btn.active:hover {
+      background-color: #2f3bc7;
+    }
+
+    .tab-content {
+      padding: 16px;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      font-size: 14px;
+      color: #334155;
+      background-color: #ffffff;
     }
   </style>
 </head>
 <body>
-  <h1>13주차 실습 — 이벤트 처리 기초와 응용</h1>
+  <div class="container">
+    <h1>13주차 실습 — 이벤트 처리 기초와 응용</h1>
 
-  <!-- ① 기본: 카운터 -->
-  <section class="card">
-    <h2>① 기본 — 카운터</h2>
-    <div id="countText" class="counter-number">0</div>
-    <div class="btn-group">
-      <button type="button" id="plusBtn">+1</button>
-      <button type="button" id="minusBtn">-1</button>
-      <button type="button" id="resetBtn">초기화</button>
-    </div>
-  </section>
+    <!-- ① 기본 — 카운터 -->
+    <section class="card">
+      <h2>① 기본 — 카운터</h2>
+      <div id="count-display" class="counter-value">0</div>
+      <div class="btn-group">
+        <button id="btn-plus">+1</button>
+        <button id="btn-minus">-1</button>
+        <button id="btn-reset">초기화</button>
+      </div>
+    </section>
 
-  <!-- ② 응용: 목록 추가 -->
-  <section class="card">
-    <h2>② 응용 — 목록 추가</h2>
-    <div class="input-row">
-      <input type="text" id="textInput" placeholder="추가할 내용을 입력하세요" />
-      <button type="button" id="addBtn">추가</button>
-    </div>
-    <ul id="itemList"></ul>
-  </section>
+    <!-- ② 응용 — 목록 추가 -->
+    <section class="card">
+      <h2>② 응용 — 목록 추가</h2>
+      <div class="input-group">
+        <input type="text" id="item-input" placeholder="추가할 내용을 입력하세요" />
+        <button id="btn-add">추가</button>
+      </div>
+      <ul id="item-list" class="item-list"></ul>
+    </section>
 
-  <!-- ③ 심화: 탭 전환 -->
-  <section class="card">
-    <h2>③ 심화 — 탭 전환</h2>
-    <div class="tab-buttons">
-      <button type="button" class="tab-btn" data-index="0">공지사항</button>
-      <button type="button" class="tab-btn" data-index="1">강의안내</button>
-      <button type="button" class="tab-btn" data-index="2">제출방법</button>
-    </div>
-    <div class="tab-content">첫 번째 탭(공지사항)의 내용입니다.</div>
-    <div class="tab-content" hidden>두 번째 탭(강의안내)의 내용입니다.</div>
-    <div class="tab-content" hidden>세 번째 탭(제출방법)의 내용입니다.</div>
-  </section>
+    <!-- ③ 심화 — 탭 전환 -->
+    <section class="card">
+      <h2>③ 심화 — 탭 전환</h2>
+      <div class="tab-buttons">
+        <button class="tab-btn active" data-target="panel-notice">공지사항</button>
+        <button class="tab-btn" data-target="panel-guide">강의안내</button>
+        <button class="tab-btn" data-target="panel-submit">제출방법</button>
+      </div>
+      <div id="panel-notice" class="tab-content">첫 번째 탭(공지사항)의 내용입니다.</div>
+      <div id="panel-guide" class="tab-content" hidden>두 번째 탭(강의안내)의 내용입니다.</div>
+      <div id="panel-submit" class="tab-content" hidden>세 번째 탭(제출방법)의 내용입니다.</div>
+    </section>
+  </div>
 
   <script>
-    // 1. 상태 데이터
-    const state = {
-      count: 0,
-      list: [],
-      currentTab: 0
-    };
+    // ==========================================
+    // ① 기본 — 카운터 (render() 함수로 화면 갱신 단일화)
+    // ==========================================
+    let count = 0;
+    const countDisplay = document.getElementById('count-display');
 
-    // 2. DOM 요소 참조
-    const countText = document.getElementById("countText");
-    const plusBtn = document.getElementById("plusBtn");
-    const minusBtn = document.getElementById("minusBtn");
-    const resetBtn = document.getElementById("resetBtn");
-
-    const textInput = document.getElementById("textInput");
-    const addBtn = document.getElementById("addBtn");
-    const itemList = document.getElementById("itemList");
-
-    const tabButtons = document.querySelectorAll(".tab-btn");
-    const tabContents = document.querySelectorAll(".tab-content");
-
-    // 3. 화면 그리기 함수 (모든 DOM 업데이트를 하나로 모음)
     function render() {
-      // ① 카운터 숫자 반영
-      countText.textContent = state.count;
-
-      // ② 목록 렌더링
-      itemList.innerHTML = "";
-      state.list.forEach((item) => {
-        const li = document.createElement("li");
-        li.textContent = item;
-        itemList.appendChild(li);
-      });
-
-      // ③ 탭 버튼 클래스 및 내용 hidden 속성 제어
-      tabButtons.forEach((btn, idx) => {
-        btn.classList.toggle("selected", idx === state.currentTab);
-      });
-
-      tabContents.forEach((content, idx) => {
-        content.hidden = idx !== state.currentTab;
-      });
+      countDisplay.textContent = count;
     }
 
-    // ① 카운터 이벤트
-    plusBtn.addEventListener("click", () => {
-      state.count += 1;
+    document.getElementById('btn-plus').addEventListener('click', () => {
+      count += 1;
       render();
     });
 
-    minusBtn.addEventListener("click", () => {
-      state.count -= 1;
+    document.getElementById('btn-minus').addEventListener('click', () => {
+      count -= 1;
       render();
     });
 
-    resetBtn.addEventListener("click", () => {
-      state.count = 0;
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      count = 0;
       render();
     });
 
-    // ② 목록 추가 이벤트
+    // ==========================================
+    // ② 응용 — 목록 추가 (빈 값 방지 및 입력칸 비우기)
+    // ==========================================
+    const itemInput = document.getElementById('item-input');
+    const btnAdd = document.getElementById('btn-add');
+    const itemList = document.getElementById('item-list');
+
     function addItem() {
-      const value = textInput.value.trim();
-      if (value === "") return; // 빈 값 추가 방지
+      const text = itemInput.value.trim();
+      if (text === '') {
+        itemInput.focus();
+        return; // 빈 값은 추가하지 않음
+      }
 
-      state.list.push(value);
-      textInput.value = ""; // 입력칸 비우기
-      textInput.focus();
-      render();
+      const li = document.createElement('li');
+      li.textContent = text;
+      itemList.appendChild(li);
+
+      itemInput.value = ''; // 추가한 뒤 입력칸 비우기
+      itemInput.focus();
     }
 
-    addBtn.addEventListener("click", addItem);
-    textInput.addEventListener("keydown", (event) => {
-      if (event.key === "Enter") {
+    btnAdd.addEventListener('click', addItem);
+
+    // 엔터키 입력 지원
+    itemInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
         addItem();
       }
     });
 
-    // ③ 탭 전환 이벤트
+    // ==========================================
+    // ③ 심화 — 탭 전환 (hidden 속성 및 active 클래스 활용)
+    // ==========================================
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
     tabButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        state.currentTab = Number(btn.dataset.index);
-        render();
+      btn.addEventListener('click', () => {
+        // 1. 모든 버튼에서 active 클래스 제거 후 클릭한 버튼에만 추가
+        tabButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        // 2. 모든 내용 패널을 hidden 처리 후 대상 패널만 보이기
+        const targetId = btn.dataset.target;
+        tabContents.forEach((panel) => {
+          panel.hidden = panel.id !== targetId;
+        });
       });
     });
-
-    // 최초 화면 렌더링
-    render();
   </script>
 </body>
 </html>
