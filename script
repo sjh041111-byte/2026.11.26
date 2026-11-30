@@ -1,0 +1,100 @@
+// ========================================================
+// ① 기본 — 카운터
+// 조건: +1, -1, 초기화 버튼 3개 / 반드시 render() 함수로 화면 갱신 통일
+// ========================================================
+let count = 0;
+const countDisplay = document.getElementById('count-display');
+
+function render() {
+  countDisplay.textContent = count;
+}
+
+document.getElementById('btn-plus').addEventListener('click', () => {
+  count += 1;
+  render();
+});
+
+document.getElementById('btn-minus').addEventListener('click', () => {
+  count -= 1;
+  render();
+});
+
+document.getElementById('btn-reset').addEventListener('click', () => {
+  count = 0;
+  render();
+});
+
+// 초기 렌더링 실행
+render();
+
+
+// ========================================================
+// ② 응용 — 목록 추가
+// 조건: 빈 값(공백 포함) 추가 방지 / 추가 후 입력칸 비우기
+// ========================================================
+const itemInput = document.getElementById('item-input');
+const btnAdd = document.getElementById('btn-add');
+const itemList = document.getElementById('item-list');
+
+function addItem() {
+  const text = itemInput.value.trim();
+
+  // 빈 값은 추가하지 않음
+  if (text === '') {
+    itemInput.value = '';
+    itemInput.focus();
+    return;
+  }
+
+  const li = document.createElement('li');
+
+  const span = document.createElement('span');
+  span.textContent = text;
+
+  // 스스로 추가한 개선 기능: 항목별 삭제 버튼
+  const delBtn = document.createElement('button');
+  delBtn.textContent = '삭제';
+  delBtn.className = 'btn-delete';
+  delBtn.addEventListener('click', () => {
+    li.remove();
+  });
+
+  li.appendChild(span);
+  li.appendChild(delBtn);
+  itemList.appendChild(li);
+
+  // 추가한 뒤 입력칸 비우기
+  itemInput.value = '';
+  itemInput.focus();
+}
+
+btnAdd.addEventListener('click', addItem);
+
+// 스스로 추가한 개선 기능: Enter 키로도 항목 추가
+itemInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    addItem();
+  }
+});
+
+
+// ========================================================
+// ③ 심화 — 탭 전환
+// 조건: 버튼 3개·내용 3개 / 보이기·숨기기는 hidden 속성 / 선택 버튼은 클래스로 표시
+// ========================================================
+const tabButtons = document.querySelectorAll('.tab-btn');
+const tabContents = document.querySelectorAll('.tab-content');
+
+tabButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    // 선택된 버튼 표시는 클래스(.active)로 처리
+    tabButtons.forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // 보이기·숨기기는 hidden 속성으로 처리
+    const targetId = btn.dataset.target;
+    tabContents.forEach((content) => {
+      content.hidden = content.id !== targetId;
+    });
+  });
+});
