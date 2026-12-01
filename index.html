@@ -7,130 +7,191 @@
   <style>
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
-
     body {
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
-      background-color: #f8f9fa;
-      color: #1e293b;
-      padding: 40px 20px;
-      display: flex;
-      justify-content: center;
-    }
-
-    .container {
-      width: 100%;
+      font-family: system-ui, -apple-system, sans-serif;
       max-width: 720px;
+      margin: 40px auto;
+      padding: 0 16px;
+      line-height: 1.5;
+      color: #1f2937;
     }
-
-    h1 {
-      font-size: 24px;
-      font-weight: 700;
+    section {
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 20px;
       margin-bottom: 24px;
-      color: #111827;
     }
-
-    .card {
-      background-color: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 20px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    h2 {
+      margin-top: 0;
+      font-size: 1.15rem;
     }
-
-    .card h2 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      color: #1e293b;
+    button {
+      padding: 8px 14px;
+      border: 1px solid #9ca3af;
+      border-radius: 6px;
+      background: #f9fafb;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #f3f4f6;
     }
 
     /* ① 카운터 */
-    .counter-value {
-      font-size: 36px;
+    .count-display {
+      font-size: 2rem;
       font-weight: 700;
-      color: #3b49df;
-      margin-bottom: 16px;
-    }
-
-    .btn-group {
-      display: flex;
-      gap: 8px;
-    }
-
-    button {
-      padding: 8px 16px;
-      font-size: 14px;
-      font-weight: 500;
-      background-color: #ffffff;
-      color: #1e293b;
-      border: 1px solid #cbd5e1;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    button:hover {
-      background-color: #f1f5f9;
+      margin: 12px 0;
     }
 
     /* ② 목록 추가 */
-    .input-group {
+    .todo-form {
       display: flex;
       gap: 8px;
+      margin-bottom: 12px;
     }
-
-    .input-group input {
+    .todo-input {
       flex: 1;
-      padding: 10px 14px;
-      font-size: 14px;
-      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      border: 1px solid #9ca3af;
       border-radius: 6px;
-      outline: none;
     }
-
-    .input-group input:focus {
-      border-color: #3b49df;
-    }
-
-    .item-list {
-      list-style: none;
-      margin-top: 12px;
-    }
-
-    .item-list li {
-      padding: 10px 14px;
-      background-color: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      margin-top: 8px;
-      font-size: 14px;
+    .todo-list {
+      margin: 0;
+      padding-left: 20px;
     }
 
     /* ③ 탭 전환 */
     .tab-buttons {
       display: flex;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-
-    /* 선택된 버튼 표시용 클래스 */
     .tab-btn.active {
-      background-color: #3b49df;
+      background: #2563eb;
       color: #ffffff;
-      border-color: #3b49df;
+      border-color: #2563eb;
+      font-weight: 600;
+    }
+    .tab-panel {
+      padding: 14px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <!-- ① 기본: 카운터 -->
+  <section>
+    <h2>① 기본 — 카운터</h2>
+    <div id="count-value" class="count-display">0</div>
+    <div>
+      <button type="button" id="inc-btn">+1</button>
+      <button type="button" id="dec-btn">-1</button>
+      <button type="button" id="reset-btn">초기화</button>
+    </div>
+  </section>
+
+  <!-- ② 응용: 입력 목록 추가 -->
+  <section>
+    <h2>② 응용 — 목록 추가</h2>
+    <form id="item-form" class="todo-form">
+      <input
+        type="text"
+        id="item-input"
+        class="todo-input"
+        placeholder="할 일이나 메모를 입력하세요"
+      />
+      <button type="submit">추가</button>
+    </form>
+    <ul id="item-list" class="todo-list"></ul>
+  </section>
+
+  <!-- ③ 심화: 탭 전환 -->
+  <section>
+    <h2>③ 심화 — 탭 전환</h2>
+    <div class="tab-buttons" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="0">탭 1</button>
+      <button type="button" class="tab-btn" data-tab="1">탭 2</button>
+      <button type="button" class="tab-btn" data-tab="2">탭 3</button>
+    </div>
+    <div class="tab-panel" data-panel="0">첫 번째 탭 내용입니다. (이벤트 위임 및 hidden 속성 활용)</div>
+    <div class="tab-panel" data-panel="1" hidden>두 번째 탭 내용입니다. (선택된 버튼에 active 클래스 적용)</div>
+    <div class="tab-panel" data-panel="2" hidden>세 번째 탭 내용입니다. (다른 탭 패널은 hidden 처리)</div>
+  </section>
+
+  <script>
+    // ① 기본 — 카운터 (화면 갱신은 render() 한 곳에서 처리)
+    let count = 0;
+    const countValueEl = document.getElementById("count-value");
+    const incBtn = document.getElementById("inc-btn");
+    const decBtn = document.getElementById("dec-btn");
+    const resetBtn = document.getElementById("reset-btn");
+
+    function render() {
+      countValueEl.textContent = count;
     }
 
-    .tab-btn.active:hover {
-      background-color: #2f3bc7;
+    incBtn.addEventListener("click", () => {
+      count += 1;
+      render();
+    });
+
+    decBtn.addEventListener("click", () => {
+      count -= 1;
+      render();
+    });
+
+    resetBtn.addEventListener("click", () => {
+      count = 0;
+      render();
+    });
+
+    render();
+
+    // ② 응용 — 목록 추가
+    const itemForm = document.getElementById("item-form");
+    const itemInput = document.getElementById("item-input");
+    const itemList = document.getElementById("item-list");
+
+    itemForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const text = itemInput.value.trim();
+      if (!text) {
+        itemInput.focus();
+        return;
+      }
+
+      const li = document.createElement("li");
+      li.textContent = text;
+      itemList.appendChild(li);
+
+      itemInput.value = "";
+      itemInput.focus();
+    });
+
+    // ③ 심화 — 탭 전환
+    const tabButtonsWrap = document.querySelector(".tab-buttons");
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".tab-panel");
+
+    function setActiveTab(selectedIndex) {
+      tabButtons.forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === selectedIndex);
+      });
+      tabPanels.forEach((panel, idx) => {
+        panel.hidden = idx !== selectedIndex;
+      });
     }
 
-    .tab-content {
-      padding: 16px;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      font-size: 14px;
-      color: #3341
+    tabButtonsWrap.addEventListener("click", (event) => {
+      const clickedBtn = event.target.closest(".tab-btn");
+      if (!clickedBtn) return;
+
+      const selectedIndex = Number(clickedBtn.dataset.tab);
+      setActiveTab(selectedIndex);
+    });
+  </script>
+</body>
+</html>
